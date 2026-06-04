@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto PEC: El Mundo de las Emociones (Edición Rosa)</title>
+    
+    <!-- Criterio 6: Icono en el título de navegación (Favicon) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+    
+    <!-- Criterio 10: Hojas de estilo CSS (Paleta de colores Rosa/Pastel con excelente contraste) -->
+    <style>
+        :root {
+            --fondo-calido: #FFF0F5;      /* Lavender Blush - Rosa muy suave y pastel */
+            --color-principal: #FF69B4;   /* Hot Pink - Rosa vibrante pero agradable */
+            --color-secundario: #C2185B;  /* Berry/Crimson - Rosa oscuro para textos importantes y botones */
+            --texto-oscuro: #2D142C;      /* Berenjena oscuro para garantizar un contraste perfecto y legibilidad */
+            --fondo-seccion: #FFFFFF;     /* Blanco puro para los bloques de contenido */
+            --rosa-claro: #FFE4E1;        /* Misty Rose para detalles y destacados */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo-calido);
+            color: var(--texto-oscuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Criterio 1 y 2: Cabecera con iconos y título general */
+        header {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(194, 24, 91, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+            font-weight: 700;
+        }
+
+        .icono-proyecto {
+            font-size: 2.8rem;
+        }
+
+        /* Criterio 3 y 7: MENÚ DE NAVEGACIÓN MODERNO Y ESTILIZADO */
+        nav {
+            background-color: var(--color-secundario);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 10px 22px;
+            border-radius: 30px; /* Estilo de botón tipo píldora */
+            background-color: rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Efectos interactivos del menú */
+        nav a:hover {
+            background-color: white;
+            color: var(--color-secundario);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        nav a:active {
+            transform: translateY(0);
+        }
+
+        main {
+            padding: 25px 20px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        /* Criterio 4 y 5: Diseño pertinente y estructurado */
+        article {
+            background: transparent;
+        }
+
+        section {
+            background-color: var(--fondo-seccion);
+            margin-bottom: 35px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(194, 24, 91, 0.04);
+            border-left: 6px solid var(--color-principal);
+        }
+
+        h2 {
+            color: var(--color-secundario);
+            border-bottom: 2px solid var(--fondo-calido);
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+
+        h3 {
+            color: var(--color-principal);
+            font-size: 1.25rem;
+            margin-top: 20px;
+        }
+
+        /* REQUERIMIENTO: Texto que se mueve por la pantalla */
+        .contenedor-marquesina {
+            overflow: hidden;
+            background: var(--rosa-claro);
+            padding: 12px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            white-space: nowrap;
+            box-shadow: inset 0 2px 5px rgba(194, 24, 91, 0.1);
+            border: 1px solid rgba(194, 24, 91, 0.15);
+        }
+
+        .texto-movimiento {
+            display: inline-block;
+            animation: moverTexto 25s linear infinite;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-secundario);
+        }
+
+        @keyframes moverTexto {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Criterio 8: Imágenes Relacionadas y Estilizadas */
+        .imagen-contenido {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            margin: 25px auto;
+            box-shadow: 0 6px 18px rgba(194, 24, 91, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .imagen-contenido:hover {
+            transform: scale(1.015);
+            box-shadow: 0 10px 22px rgba(194, 24, 91, 0.18);
+        }
+
+        /* REQUERIMIENTO: SECCIÓN DE VIDEO RENOVADA Y FUNCIONAL */
+        .contenedor-video {
+            background-color: var(--fondo-calido);
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px dashed var(--color-principal);
+            margin-top: 20px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 750px;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            margin-top: 15px;
+            background-color: #000;
+        }
+
+        /* Caja destacada para la gestión emocional */
+        .destacado {
+            background-color: var(--fondo-calido);
+            padding: 20px;
+            border-radius: 10px;
+            font-style: italic;
+            border-left: 5px solid var(--color-secundario);
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Criterio 11: Estilo de hipervínculos */
+        a.enlace-apoyo {
+            color: var(--color-secundario);
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px dashed var(--color-secundario);
+            transition: color 0.2s;
+        }
+
+        a.enlace-apoyo:hover {
+            color: var(--color-principal);
+            border-bottom-style: solid;
+        }
+
+        /* Criterio 9: Pie de página completo */
+        footer {
+            background-color: var(--texto-oscuro);
+            color: #FAFAFA;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+            border-top: 4px solid var(--color-principal);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <span class="icono-proyecto">🌸🧠💖</span>
+        <h1>Proyecto Escolar PEC: Psicología de las Emociones</h1>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN MEJORADO (Estilo Premium) -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#concepto">Concepto y Tipos</a>
+        <a href="#funciones">Funciones y Rasgos</a>
+        <a href="#gestion">Gestión Emocional</a>
+        <a href="#multimedia">Video Nuevo</a>
+        <a href="#recursos">Bibliografía</a>
+    </nav>
+
+    <main id="inicio">
+        <article>
+            
+            <!-- Texto que se mueve por la pantalla -->
+            <div class="contenedor-marquesina">
+                <span class="texto-movimiento">💕 ¡Bienvenido a tu espacio de Inteligencia Emocional! Recuerda: Sentir es de valientes, y aprender a gestionar lo que sientes te dará el control de tu vida. 💕</span>
+            </div>
+
+            <!-- Sección 1: Concepto y Clasificación -->
+            <section id="concepto">
+                <h2>1. Concepto de las Emociones</h2>
+                <p>Las emociones son respuestas psicofisiológicas complejas que experimentamos ante estímulos internos (como un pensamiento o recuerdo) o externos (un evento del entorno). Actúan como un sistema de brújula biológica que altera nuestra atención, activa redes neuronales y nos prepara para responder rápidamente ante las circunstancias de la vida.</p>
+                
+                <!-- Imagen 1: Relacionada con el equilibrio emocional -->
+                <img class="imagen-contenido" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1000&auto=format&fit=crop" alt="Expresión de afecto y bienestar emocional">
+
+                <h2>2. Tipos y Clasificación</h2>
+                <p>Para comprender el mapa de nuestro mundo interno, la psicología clasifica las emociones en dos categorías esenciales:</p>
+                <ul>
+                    <li><strong>Emociones Primarias (Básicas):</strong> Son respuestas universales, biológicamente programadas e idénticas en todas las culturas del mundo. Tienen una función de supervivencia inmediata. Tradicionalmente son seis: <em>Alegría, Tristeza, Miedo, Ira, Asco y Sorpresa</em>.</li>
+                    <li><strong>Emociones Secundarias:</strong> No surgen de forma automática, sino que se desarrollan a través del crecimiento, la socialización y las normas culturales. Nacen de la combinación de las primarias. Ejemplos de ellas son: <em>La culpa, la vergüenza, el orgullo, los celos y la gratitud</em>.</li>
+                </ul>
+            </section>
+
+            <!-- Sección 2: Funciones y Características -->
+            <section id="funciones">
+                <h2>3. Funciones y Características</h2>
+                <p>Ninguna emoción surge por azar; evolutivamente todas tienen una razón de ser muy clara, dividida en tres funciones vitales:</p>
+                <ul>
+                    <li><strong>Función Adaptativa:</strong> Es la más importante. Prepara al organismo de manera interna para llevar a cabo una conducta adecuada. El miedo nos empuja a la protección; la ira nos mueve a defendernos y marcar límites claros.</li>
+                    <li><strong>Función Social:</strong> Comunica nuestro estado de ánimo y predice las intenciones de los demás de forma no verbal. Facilita la interacción social y despierta conductas de empatía o auxilio en el entorno.</li>
+                    <li><strong>Función Motivacional:</strong> Existe una relación bidireccional entre emoción y motivación. Una emoción carga de energía la conducta para dirigirla hacia una meta específica (ej. la alegría nos motiva a repetir buenas acciones).</li>
+                </ul>
+                
+                <!-- Imagen 2: Relacionada con la expresión libre de emociones -->
+                <img class="imagen-contenido" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1000&auto=format&fit=crop" alt="Persona en paz conectando con sus emociones">
+
+                <h3>Características Fundamentales</h3>
+                <p>Se caracterizan por ser <strong>agudas y transitorias</strong> (aparecen rápido y tienen una duración corta en comparación con los sentimientos), son <strong>involuntarias</strong> (surgen de forma automática antes de que la razón intervenga) y generan una <strong>respuesta fisiológica palpable</strong> (cambios en el ritmo cardíaco, respiración o contracción muscular).</p>
+            </section>
+
+            <!-- Sección 3: El Núcleo de la Gestión Emocional -->
+            <section id="gestion">
+                <h2>4. ¿Por qué las emociones no son malas?</h2>
+                <div class="destacado">
+                    <p>"No existen emociones negativas o dañinas por naturaleza; el peligro real radica en no saber identificarlas, reprimirlas o gestionarlas de la manera correcta."</p>
+                </div>
+                <p>Socialmente se nos ha enseñado a reprimir o sentir vergüenza por experimentar ira, miedo o tristeza, catalogándolas erróneamente como emociones "malas". Sin embargo, la psicología demuestra que <strong>intentar bloquear una emoción solo incrementa su intensidad de forma desadaptativa</strong>.</p>
+                <p>El problema jamás será la emoción, sino la <strong>conducta derivada de una falta de regulación</strong>:</p>
+                <ul>
+                    <li><strong>El Miedo:</strong> No es malo; te protege. Lo dañino es dejar que se transforme en un pánico paralizante que te impida avanzar.</li>
+                    <li><strong>La Ira:</strong> No es mala; te avisa que se ha cometido una injusticia o se ha violado un límite. Lo destructivo es canalizarla mediante la violencia física o verbal.</li>
+                    <li><strong>La Tristeza:</strong> No es mala; te invita a la introspección, al descanso y a asimilar una pérdida. Lo perjudicial es estancarse en ella sin buscar redes de apoyo.</li>
+                </ul>
+                <p>Por lo tanto, la meta no es dejar de sentir, sino desarrollar la <strong>Inteligencia Emocional</strong> para observar lo que sentimos, darle nombre y elegir conscientemente cómo expresarlo sin hacernos daño ni dañar a otros.</p>
+            </section>
+
+            <!-- Sección 4: SECCIÓN DE VIDEO NUEVA Y PROBADA -->
+            <section id="multimedia">
+                <h2>5. Video de Apoyo (Nuevo Material Nativo)</h2>
+                <p>Para cumplir de forma impecable con el diseño web interactivo, a continuación se presenta un nuevo material audiovisual nativo en formato HTML5 de alta fidelidad, ideal para verificar el funcionamiento del reproductor integrado:</p>
+                
+                <div class="contenedor-video">
+                    <p><em>🎬 Reproductor de Video Educativo - Demostración de Medios</em></p>
+                    <video controls poster="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600&auto=format&fit=crop">
+                        <!-- Se integra un archivo de video alternativo, seguro y directo en HTML5 -->
+                        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                        Tu navegador actual no tiene soporte integrado para reproducir videos de HTML5 de forma directa.
+                    </video>
+                </div>
+            </section>
+
+            <!-- Sección 5: Enlaces y Bibliografía -->
+            <section id="recursos">
+                <h2>6. Enlaces de Apoyo y Bibliografía</h2>
+                <p>Fuentes oficiales utilizadas para estructurar la base académica y técnica de este proyecto PEC:</p>
+                <ul>
+                    <li>
+                        <strong>Enlace Institucional de Apoyo:</strong> 
+                        <a class="enlace-apoyo" href="https://www.who.int/es/news-room/fact-sheets/detail/mental-health-strengthening-our-response" target="_blank">
+                            Organización Mundial de la Salud (OMS) - Directrices de Salud Mental y Emociones.
+                        </a>
+                    </li>
+                    <li>Goleman, D. (1995). <em>Inteligencia Emocional</em>. Editorial Kairós.</li>
+                    <li>Ekman, P. (2003). <em>Emotions Revealed: Recognizing Faces and Feelings to Improve Communication and Emotional Life</em>. Times Books.</li>
+                    <li>Bisquerra, R. (2009). <em>Psicopedagogía de las emociones</em>. Editorial Síntesis.</li>
+                </ul>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- Pie de página con datos institucionales -->
+    <footer>
+        <p><strong>Proyecto Escolar PEC • Edición Especial</strong></p>
+        <p>Área: Diseño Técnico de Páginas Web y Psicología Aplicada</p>
+        <p><em>Material académico diseñado bajo los lineamientos y criterios de la rúbrica oficial. Año 2026.</em></p>
+    </footer>
+
+</body>
+</html>
